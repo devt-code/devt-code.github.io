@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deva Sai Sunder Tangella, software engineer</title>
+    <meta
+      name="description"
+      content="Software engineer in Boston. Two years at Oracle, a co-op at Citizens Bank, and a master’s at Northeastern. Looking for my next team in 2027."
+    />
+    <meta name="theme-color" content="#f6f8f9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Deva Sai Sunder Tangella" />
+    <meta property="og:description" content="Software engineer, Boston. Looking for my next team in 2027." />
+    <!-- Link previews need full addresses. If the site ever moves, change these two. -->
+    <meta property="og:url" content="https://devt-code.github.io/" />
+    <meta property="og:image" content="https://devt-code.github.io/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" type="image/png" sizes="180x180" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sono:MONO,wght@0..1,300..600&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <noscript>
+      <!-- No JavaScript, no tiny me. Just show all the text instead. -->
+      <style>
+        .switches, .menu, .stage, .play, [data-line='playing'], [data-line='over'] { display: none !important }
+        .log { display: block }
+        .log p { margin-top: 1em }
+        .log p[hidden] { visibility: visible }
+        .log .name { position: static; clip-path: none }
+      </style>
+    </noscript>
+    <script>
+      // Night mode is remembered. This runs before anything is drawn, so the page never flashes white.
+      try {
+        if (localStorage.night) document.documentElement.classList.add('night');
+      } catch {}
+    </script>
+    <script src="js/poses.js" defer></script>
+    <script src="js/sound.js" defer></script>
+    <script src="js/stage.js" defer></script>
+    <script src="js/tiny.js" defer></script>
+    <script src="js/acts.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/page.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <svg class="stars" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path stroke-width="1.8" d="M31,179h.01M39,409h.01M60,340h.01M61,279h.01M151,88h.01M173,358h.01M675,458h.01M1070,370h.01M1080,217h.01M1319,384h.01" />
+        <path stroke-width="2.2" d="M91,468h.01M137,310h.01M200,432h.01M208,229h.01M222,298h.01M408,332h.01M966,405h.01" />
+        <path stroke-width="3" d="M166,78h.01M179,359h.01M305,196h.01M320,116h.01M436,468h.01M1240,170h.01M1329,91h.01M1361,150h.01M1369,448h.01" />
+      </svg>
+
+      <header class="bar">
+        <div class="switches">
+          <button type="button" class="switch" id="night" title="Switch to night" aria-label="Switch to night">
+            <svg viewBox="-12 -12 24 24" aria-hidden="true">
+              <path class="sun" d="M-5,0a5,5 0 1 0 10,0a5,5 0 1 0 -10,0M0,-10.5v1.5M0,9v1.5M-10.5,0h1.5M9,0h1.5M-7.4,-7.4l1,1M6.4,6.4l1,1M-7.4,7.4l1,-1M6.4,-6.4l1,-1" />
+              <path class="moon" d="M2.5,-9A9.3,9.3 0 1 0 9.3,3.5A7.6,7.6 0 0 1 2.5,-9Z" />
+            </svg>
+          </button>
+          <button type="button" class="switch" id="sound" title="Turn sound on" aria-label="Turn sound on">
+            <svg viewBox="-12 -12 24 24" aria-hidden="true">
+              <path d="M-10,-3.2h3.6L-1.2,-7.6v15.2L-6.4,3.2h-3.6Z" />
+              <path class="cross" d="M3.6,-3.2l6.4,6.4M10,-3.2l-6.4,6.4" />
+              <path class="waves" d="M3,-3.4a4.8,4.8 0 0 1 0,6.8M6.4,-6.6a9.4,9.4 0 0 1 0,13.2" />
+            </svg>
+          </button>
+        </div>
+        <nav>
+          <a id="email" href="mailto:tangella.d@northeastern.edu" data-copied="Copied!">Email me</a>
+          <a href="Deva_Sai_Sunder_Resume.pdf" target="_blank">Résumé</a>
+          <a class="wide" href="https://github.com/devt-code" target="_blank">GitHub</a>
+          <a class="wide" href="https://www.linkedin.com/in/devasaisunder" target="_blank">LinkedIn</a>
+        </nav>
+      </header>
+
+      <main>
+        <hgroup>
+          <h1>Deva Sai Sunder Tangella</h1>
+          <p>Software engineer, Boston</p>
+        </hgroup>
+
+        <ul class="menu">
+          <li>
+            <button type="button" data-scene="built" aria-pressed="true">
+              <b>Things I built</b>
+              <span>and tried to break</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-scene="side" aria-pressed="false">
+              <b>Side quests</b>
+              <span>six more projects</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-scene="worked" aria-pressed="false">
+              <b>Where I worked</b>
+              <span><span class="wide">two years at </span>Oracle, then Citizens Bank</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-scene="study" aria-pressed="false">
+              <b>Where I study</b>
+              <span>Northeastern, 4.0 so far</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-scene="off" aria-pressed="false">
+              <b>Off duty</b>
+              <span>music, games, films</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-scene="hi" aria-pressed="false">
+              <b>Say hi?</b>
+              <span>one email away</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- The drawings. Anything the tiny me moves has a data-part name, and js/acts.js says how. -->
+        <div class="stage" tabindex="-1">
+          <div class="scene on" data-scene="built">
+            <button type="button" class="prop" data-key="exchange" style="--i: 0" aria-pressed="true">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <g transform="translate(-40,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-46V0" />
+                      <rect x="-12" y="-36" width="12" height="28" rx="3" />
+                    </g>
+                  </g>
+                  <g transform="translate(-20,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-62V0" />
+                      <rect x="-12" y="-52" width="12" height="42" rx="3" class="ink" />
+                    </g>
+                  </g>
+                  <g transform="translate(0,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-56V0" />
+                      <rect x="-12" y="-45" width="12" height="34" rx="3" />
+                    </g>
+                  </g>
+                  <g transform="translate(20,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-78V0" />
+                      <rect x="-12" y="-66" width="12" height="52" rx="3" class="ink" />
+                    </g>
+                  </g>
+                  <g transform="translate(40,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-70V0" />
+                      <rect x="-12" y="-60" width="12" height="44" rx="3" />
+                    </g>
+                  </g>
+                  <g transform="translate(60,0)">
+                    <g data-part="candle">
+                      <path d="M-6,-96V0" />
+                      <rect x="-12" y="-84" width="12" height="66" rx="3" class="ink" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <b>Stock exchange</b>
+            </button>
+            <button type="button" class="prop" data-key="guard" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <path d="M-34,1V-104H34V1" />
+                  <g data-part="door">
+                    <path d="M-27,1V-97H27V1" />
+                    <circle cx="-18" cy="-42" r="2.8" class="ink" />
+                    <path d="M-6,-62v-6a6,6 0 0 1 12,0v6" class="no" />
+                    <rect x="-10" y="-62" width="20" height="16" rx="3" class="ink" />
+                  </g>
+                </g>
+              </svg>
+              <b>AI security tool</b>
+            </button>
+            <button type="button" class="prop" data-key="server" style="--i: 2" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <rect x="-42" y="-58" width="70" height="46" rx="4" />
+                  <path d="M-55,-12H41L47,-1H-61Z" />
+                  <path d="M-31,-42l8,7l-8,7M-17,-28h12" class="no" />
+                  <g data-part="bubble">
+                    <path d="M10,-109h46a9,9 0 0 1 9,9v26a9,9 0 0 1 -9,9H34l-11,11v-11H10a9,9 0 0 1 -9,-9v-26a9,9 0 0 1 9,-9z" />
+                    <g data-part="dots" class="ink" stroke="none">
+                      <circle cx="21" cy="-87" r="3" />
+                      <circle cx="33" cy="-87" r="3" />
+                      <circle cx="45" cy="-87" r="3" />
+                    </g>
+                    <path data-part="line" style="transform-origin: 10px -100px" d="M10,-100H52" class="no" opacity="0" />
+                    <path data-part="line" style="transform-origin: 10px -92px" d="M10,-92H56" class="no" opacity="0" />
+                    <path data-part="line" style="transform-origin: 10px -84px" d="M10,-84H46" class="no" opacity="0" />
+                    <path data-part="line" style="transform-origin: 10px -76px" d="M10,-76H54" class="no" opacity="0" />
+                  </g>
+                </g>
+              </svg>
+              <b>LLM server</b>
+            </button>
+          </div>
+
+          <div class="scene road" data-scene="side">
+            <button type="button" class="prop" data-key="files" style="--i: 0" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <g transform="rotate(-13 -22 -56)">
+                    <rect x="-34" y="-72" width="24" height="32" rx="1.5" />
+                    <path d="M-29,-66h14M-29,-60h14M-29,-54h9.8" class="no" />
+                  </g>
+                  <g transform="rotate(11 20 -58)">
+                    <rect x="8" y="-74" width="24" height="32" rx="1.5" />
+                    <path d="M13,-68h14M13,-62h11.2M13,-56h14" class="no" />
+                  </g>
+                  <g transform="rotate(-2 -1 -62)">
+                    <rect x="-13.5" y="-79" width="25" height="34" rx="1.5" />
+                    <path d="M-8.5,-73h15M-8.5,-67h15M-8.5,-61h9" class="no" />
+                  </g>
+                  <g data-part="fly" opacity="0">
+                    <rect x="-9" y="-12" width="18" height="24" rx="1.5" />
+                    <path d="M-5,-6h10M-5,-1h10M-5,4h6" class="no" />
+                  </g>
+                  <g data-part="fly" opacity="0">
+                    <rect x="-9" y="-12" width="18" height="24" rx="1.5" />
+                    <path d="M-5,-6h10M-5,-1h10M-5,4h6" class="no" />
+                  </g>
+                  <g data-part="fly" opacity="0">
+                    <rect x="-9" y="-12" width="18" height="24" rx="1.5" />
+                    <path d="M-5,-6h10M-5,-1h10M-5,4h6" class="no" />
+                  </g>
+                  <g data-part="fly" opacity="0">
+                    <rect x="-9" y="-12" width="18" height="24" rx="1.5" />
+                    <path d="M-5,-6h10M-5,-1h10M-5,4h6" class="no" />
+                  </g>
+                  <g data-part="fly" opacity="0">
+                    <rect x="-9" y="-12" width="18" height="24" rx="1.5" />
+                    <path d="M-5,-6h10M-5,-1h10M-5,4h6" class="no" />
+                  </g>
+                  <g data-part="page" opacity="0">
+                    <rect x="-10" y="-14" width="20" height="26" rx="1.5" />
+                    <path d="M-6,-8h12M-6,6h7" class="no" />
+                    <path d="M-6,-1h12" class="mark" />
+                  </g>
+                  <g data-part="box" style="transform-origin: 0 0">
+                    <path d="M-37,-46L-49,-36L-46,-31L-37,-37" />
+                    <path d="M37,-46L49,-36L46,-31L37,-37" />
+                    <rect x="-37" y="-46" width="74" height="45" rx="2" />
+                    <path d="M-9,-46v12h18v-12" class="no" />
+                    <path d="M-28,-11h17" class="no" stroke-width="3.5" />
+                  </g>
+                </g>
+              </svg>
+              <b>Document Q&amp;A</b>
+            </button>
+            <button type="button" class="prop" data-key="notes" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <path d="M-30,-3H-38" data-part="tail" style="transform-origin: -30px -3px" />
+                  <rect x="-31" y="-87" width="62" height="86" rx="5" />
+                  <rect x="-24" y="-78" width="48" height="77" rx="1.5" />
+                  <path data-part="line" d="M-17,-63q2.5,-6.5 5,0t5,0t5,0t5,0t5,0t5,0" class="no" />
+                  <path data-part="line" d="M-17,-51q2.5,-6.5 5,0t5,0t5,0t5,0t5,0t5,0t5,0" class="no" />
+                  <path data-part="line" d="M-17,-39q2.5,-6.5 5,0t5,0t5,0t5,0t5,0" class="no" />
+                  <path data-part="line" d="M-17,-27q2.5,-6.5 5,0t5,0t5,0t5,0t5,0t5,0t5,0" class="no" />
+                  <path data-part="line" d="M-17,-15q2.5,-6.5 5,0t5,0t5,0t5,0" class="no" />
+                  <path d="M-11,-82v-4a4,4 0 0 1 4,-4h2a5,5 0 0 1 10,0h2a4,4 0 0 1 4,4v4z" class="ink" />
+                  <g data-part="roll" style="transform-origin: -38px -7.5px">
+                    <circle cx="-38" cy="-7.5" r="6.5" />
+                    <path d="M-38,-7.5m-2.6,0a2.6,2.6 0 1 1 2.6,2.6" class="no" />
+                  </g>
+                  <g data-part="code" opacity="0" style="transform-origin: 0 -40px">
+                    <rect x="-25" y="-52" width="50" height="24" rx="4" class="ink" />
+                    <text x="0" y="-34.5" text-anchor="middle" class="word" style="fill: var(--paper); font-size: 16px">J18.9</text>
+                  </g>
+                </g>
+              </svg>
+              <b>Hospital notes</b>
+            </button>
+            <button type="button" class="prop" data-key="fix" style="--i: 2" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <path d="M-13,1L-9,-62H-5L-1,1" />
+                  <g data-part="gear1" style="transform-origin: -7px -62.6px">
+                    <path d="M20.7,-64.6L28.8,-62.9L28.6,-58.7L20.4,-57.8L19.4,-53.8L26.2,-49.2L24.4,-45.4L16.5,-47.7L14,-44.4L18.5,-37.5L15.4,-34.7L9,-39.9L5.5,-37.7L7,-29.6L3,-28.2L-0.9,-35.5L-5,-34.9L-6.7,-26.8L-10.9,-27L-11.8,-35.2L-15.8,-36.2L-20.4,-29.4L-24.2,-31.2L-21.9,-39.1L-25.2,-41.6L-32.1,-37.1L-34.9,-40.2L-29.7,-46.6L-31.9,-50.1L-40,-48.6L-41.4,-52.6L-34.1,-56.5L-34.7,-60.6L-42.8,-62.3L-42.6,-66.5L-34.4,-67.4L-33.4,-71.4L-40.2,-76L-38.4,-79.8L-30.5,-77.5L-28,-80.8L-32.5,-87.7L-29.4,-90.5L-23,-85.3L-19.5,-87.5L-21,-95.6L-17,-97L-13.1,-89.7L-9,-90.3L-7.3,-98.4L-3.1,-98.2L-2.2,-90L1.8,-89L6.4,-95.8L10.2,-94L7.9,-86.1L11.2,-83.6L18.1,-88.1L20.9,-85L15.7,-78.6L17.9,-75.1L26,-76.6L27.4,-72.6L20.1,-68.7Z" />
+                    <circle cx="-7" cy="-62.6" r="7" />
+                    <path d="M-0.6,-59.9L13.3,-54" class="no" />
+                    <path d="M-9.7,-56.2L-15.6,-42.3" class="no" />
+                    <path d="M-13.4,-65.3L-27.3,-71.2" class="no" />
+                    <path d="M-4.3,-69L1.6,-82.9" class="no" />
+                  </g>
+                  <g data-part="gear2" style="transform-origin: 37px -28px">
+                    <path d="M27.4,-45.3L25.6,-53.4L29.7,-54.8L33.4,-47.5L37.3,-47.8L39.8,-55.7L44.1,-54.9L43.6,-46.7L47.2,-45L53.2,-50.6L56.6,-47.7L52.1,-40.8L54.3,-37.6L62.4,-39.4L63.8,-35.3L56.5,-31.6L56.8,-27.7L64.7,-25.2L63.9,-20.9L55.7,-21.4L54,-17.8L59.6,-11.8L56.7,-8.4L49.8,-12.9L46.6,-10.7L48.4,-2.6L44.3,-1.2L40.6,-8.5L36.7,-8.2L34.2,-0.3L29.9,-1.1L30.4,-9.3L26.8,-11L20.8,-5.4L17.4,-8.3L21.9,-15.2L19.7,-18.4L11.6,-16.6L10.2,-20.7L17.5,-24.4L17.2,-28.3L9.3,-30.8L10.1,-35.1L18.3,-34.6L20,-38.2L14.4,-44.2L17.3,-47.6L24.2,-43.1Z" />
+                    <circle cx="37" cy="-28" r="6" />
+                    <path d="M42.5,-25.7L50.8,-22.2" class="no" />
+                    <path d="M34.7,-22.5L31.2,-14.2" class="no" />
+                    <path d="M31.5,-30.3L23.2,-33.8" class="no" />
+                    <path d="M39.3,-33.5L42.8,-41.8" class="no" />
+                  </g>
+                  <g data-part="bad">
+                    <g data-part="gear3" style="transform-origin: -29.1px -20px">
+                      <path d="M-21.5,-29L-14.6,-33.4L-11.8,-29.7L-18.2,-24.4L-17.3,-21L-9.3,-19.2L-10,-14.6L-18.2,-15.4L-20.1,-12.4L-15.7,-5.5L-19.4,-2.7L-24.7,-9.1L-28.1,-8.2L-29.9,-0.2L-34.5,-0.9L-33.7,-9.1L-36.7,-11L-43.6,-6.6L-46.4,-10.3L-40,-15.6L-40.9,-19L-48.9,-20.8L-48.2,-25.4L-40,-24.6L-38.1,-27.6L-42.5,-34.5L-38.8,-37.3L-33.5,-30.9L-30.1,-31.8L-28.3,-39.8L-23.7,-39.1L-24.5,-30.9Z" class="ink" />
+                      <ellipse cx="-31.7" cy="-15.4" rx="3.3" ry="2.5" style="fill: var(--paper); stroke: none" />
+                      <path d="M-28.9,-15.6V-27q5,1 5,6" class="no" style="stroke: var(--paper)" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <b>Hugging Face fix</b>
+            </button>
+            <button type="button" class="prop" data-key="lyrics" style="--i: 3" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <g data-part="amp">
+                    <rect x="8" y="-70" width="40" height="69" rx="4" />
+                    <circle cx="28" cy="-55" r="6.5" />
+                    <circle cx="28" cy="-55" r="1.8" class="ink" />
+                    <g data-part="cone" style="transform-origin: 28px -25px">
+                      <circle cx="28" cy="-25" r="15" />
+                      <circle cx="28" cy="-25" r="5.5" class="ink" />
+                    </g>
+                  </g>
+                  <path d="M-28,0a12,5 0 0 1 24,0z" class="ink" />
+                  <path d="M-16,-4V-44" class="no" />
+                  <g data-part="mic" style="transform-origin: -16px -46px">
+                    <path d="M-9.5,-36.5L-23.5,-54.5L-27.5,-51L-12.5,-34.5Z" class="ink" />
+                    <circle cx="-29" cy="-57.5" r="7" class="ink" />
+                    <path d="M-29.5,-49L-21,-57" style="fill: none; stroke: var(--paper)" stroke-width="1.6" />
+                  </g>
+                  <g data-part="note" opacity="0">
+                    <ellipse cx="16" cy="-76" rx="4" ry="3" class="ink" transform="rotate(-20 16 -76)" />
+                    <path d="M19.6,-77V-92q7,2 7,9" class="no" />
+                  </g>
+                  <g data-part="note" opacity="0">
+                    <ellipse cx="34" cy="-78" rx="4" ry="3" class="ink" transform="rotate(-20 34 -78)" />
+                    <path d="M37.6,-79V-94q7,2 7,9" class="no" />
+                  </g>
+                </g>
+              </svg>
+              <b>Lyrics writer</b>
+            </button>
+            <button type="button" class="prop" data-key="vaccine" style="--i: 4" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <g data-part="needle">
+                    <path d="M-29,-38H-14M15,-38H27M27,-45V-31" class="no" />
+                    <rect x="-13" y="-45" width="28" height="14" rx="2" />
+                    <rect x="-13" y="-45" width="15" height="14" rx="2" class="ink" />
+                    <path d="M7,-45v5M11,-45v5" class="no" />
+                  </g>
+                  <g data-part="clock">
+                    <path d="M-19,-12L-26,0M19,-12L26,0" class="no" />
+                    <g data-part="hammer" style="transform-origin: 0 -68px">
+                      <path d="M0,-68V-84" class="no" />
+                      <circle cx="0" cy="-85" r="4" class="ink" />
+                    </g>
+                    <path d="M-13,0A13,13 0 0 1 13,0Z" transform="translate(-22 -66) rotate(-36)" class="ink" />
+                    <path d="M-13,0A13,13 0 0 1 13,0Z" transform="translate(22 -66) rotate(36)" class="ink" />
+                    <circle cx="0" cy="-38" r="32" />
+                    <path d="M0,-64v4M26,-38h-4M0,-12v-4M-26,-38h4" class="no" />
+                    <path d="M0,-38L10,-30" class="no" />
+                    <path data-part="hand" d="M0,-38V-55" class="no" style="transform-origin: 0 -38px" />
+                    <circle cx="0" cy="-38" r="2.4" class="ink" stroke="none" />
+                  </g>
+                </g>
+              </svg>
+              <b>Vaccine alert</b>
+            </button>
+            <button type="button" class="prop" data-key="diary" style="--i: 5" aria-pressed="false">
+              <svg viewBox="-50 -100 100 100" aria-hidden="true">
+                <g>
+                  <path d="M-33,-1H39V-64" class="no" />
+                  <g data-part="fri" style="transform-origin: 0 -62px">
+                    <path d="M-36,-62H36V-3H-36Z" />
+                    <text x="0" y="-24" text-anchor="middle" class="word" style="font-size: 27px">Fri</text>
+                  </g>
+                  <g data-part="mon2" style="transform-origin: 0 -62px">
+                    <path d="M-36,-62H36V-3H-36Z" />
+                    <text x="0" y="-24" text-anchor="middle" class="word" style="font-size: 27px">Mon</text>
+                  </g>
+                  <g data-part="mon1" style="transform-origin: 0 -62px">
+                    <path d="M-36,-62H36V-3H-36Z" />
+                    <text x="0" y="-24" text-anchor="middle" class="word" style="font-size: 27px">Mon</text>
+                  </g>
+                  <rect x="-36" y="-79" width="72" height="17" rx="3" class="ink" />
+                  <path d="M-19,-86v13M19,-86v13" style="fill: none; stroke: var(--paper)" stroke-width="6" />
+                  <path d="M-19,-86v12M19,-86v12" class="no" stroke-width="3" />
+                </g>
+              </svg>
+              <b>Calendar app</b>
+            </button>
+          </div>
+
+          <div class="scene two" data-scene="worked">
+            <button type="button" class="prop" data-key="oracle" style="--i: 0" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <g data-part="low">
+                    <path d="M-33,-27V-8A33,7.5 0 0 0 33,-8V-27" />
+                    <ellipse cx="0" cy="-27" rx="33" ry="7.5" />
+                    <circle cx="-20" cy="-12" r="2.4" class="ink" stroke="none" />
+                    <path d="M-10,-9.6h14" class="no" />
+                  </g>
+                  <g data-part="mid">
+                    <path d="M-33,-50V-31A33,7.5 0 0 0 33,-31V-50" />
+                    <ellipse cx="0" cy="-50" rx="33" ry="7.5" />
+                    <circle cx="-20" cy="-35" r="2.4" class="ink" stroke="none" />
+                    <path d="M-10,-32.6h14" class="no" />
+                  </g>
+                  <g data-part="top">
+                    <path d="M-33,-73V-54A33,7.5 0 0 0 33,-54V-73" />
+                    <ellipse cx="0" cy="-73" rx="33" ry="7.5" />
+                    <circle cx="-20" cy="-58" r="2.4" class="ink" stroke="none" />
+                    <path d="M-10,-55.6h14" class="no" />
+                  </g>
+                  <g data-part="toss" opacity="0">
+                    <path d="M-33,-73V-54A33,7.5 0 0 0 33,-54V-73" />
+                    <ellipse cx="0" cy="-73" rx="33" ry="7.5" />
+                    <circle cx="-20" cy="-58" r="2.4" class="ink" stroke="none" />
+                    <path d="M-10,-55.6h14" class="no" />
+                  </g>
+                </g>
+              </svg>
+              <b>Oracle</b>
+            </button>
+            <button type="button" class="prop" data-key="bank" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <g>
+                    <path d="M-51,-9V-4A14,4 0 0 0 -23,-4V-9" />
+                    <ellipse cx="-37" cy="-9" rx="14" ry="4" />
+                  </g>
+                  <g>
+                    <path d="M-51,-15V-10A14,4 0 0 0 -23,-10V-15" />
+                    <ellipse cx="-37" cy="-15" rx="14" ry="4" />
+                  </g>
+                  <g>
+                    <path d="M-51,-21V-16A14,4 0 0 0 -23,-16V-21" />
+                    <ellipse cx="-37" cy="-21" rx="14" ry="4" />
+                  </g>
+                  <g data-part="flat">
+                    <path d="M-51,-27V-22A14,4 0 0 0 -23,-22V-27" />
+                    <ellipse cx="-37" cy="-27" rx="14" ry="4" />
+                  </g>
+                  <g data-part="bot">
+                    <path d="M8,-19V-1M30,-19V-1M3,-1H10M28,-1H35" class="no" />
+                    <g data-part="arm" style="transform-origin: -3px -43px">
+                      <path d="M-3,-43q-10,3 -11,14" class="no" />
+                    </g>
+                    <g data-part="arm" style="transform-origin: 41px -43px">
+                      <path d="M41,-43q10,3 11,14" class="no" />
+                    </g>
+                    <rect x="-3" y="-51" width="44" height="33" rx="6" />
+                    <path d="M12,-35h14" class="no" stroke-width="3.5" />
+                    <path d="M19,-57v6" class="no" />
+                    <g data-part="head" style="transform-origin: 19px -56px">
+                      <path d="M19,-82v-9" class="no" />
+                      <circle cx="19" cy="-94" r="3.2" class="ink" />
+                      <rect x="0" y="-82" width="38" height="26" rx="7" />
+                      <g data-part="eyes" class="ink" stroke="none">
+                        <circle cx="11" cy="-70" r="3" />
+                        <circle cx="27" cy="-70" r="3" />
+                      </g>
+                      <path data-part="off" opacity="0" d="M8,-73l6,6m0,-6l-6,6M24,-73l6,6m0,-6l-6,6" class="no" />
+                      <path d="M15,-62h8" class="no" />
+                    </g>
+                  </g>
+                  <g data-part="cent" opacity="0">
+                    <circle r="8" />
+                    <path d="M3.2,-2.8A4.3,4.3 0 1 0 3.2,2.8M0,-6.5V6.5" class="no" />
+                  </g>
+                </g>
+              </svg>
+              <b>Citizens Bank</b>
+            </button>
+          </div>
+
+          <div class="scene two" data-scene="study">
+            <button type="button" class="prop" data-key="neu" style="--i: 0" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <rect x="-40" y="-15" width="80" height="15" rx="2.5" />
+                  <path d="M-31,-11.5v8M-26,-11.5v8" class="no" />
+                  <rect x="-32" y="-28" width="70" height="13" rx="2.5" class="ink" />
+                  <path d="M-23,-24.5v6M-18,-24.5v6" class="no" stroke="var(--paper)" />
+                  <rect x="-40" y="-42" width="76" height="14" rx="2.5" />
+                  <path d="M-31,-38.5v7M-26,-38.5v7" class="no" />
+                  <rect x="-30" y="-54" width="64" height="12" rx="2.5" />
+                  <path d="M-21,-50.5v5M-16,-50.5v5" class="no" />
+                  <rect x="-37" y="-69" width="72" height="15" rx="2.5" class="ink" />
+                  <path d="M-28,-65.5v8M-23,-65.5v8" class="no" stroke="var(--paper)" />
+                  <rect x="-20" y="-83" width="42" height="14" rx="2.5" />
+                  <path d="M-11,-79.5v7M-6,-79.5v7" class="no" />
+                  <g data-part="cap" style="transform-origin: 0px -95px">
+                    <path d="M-15,-93V-86Q0,-79 15,-86V-93" class="ink" />
+                    <path d="M-31,-96L0,-106L31,-96L0,-87Z" class="ink" />
+                    <g data-part="tassel" style="transform-origin: -25px -96px">
+                      <path d="M-25,-96V-80" class="no" />
+                      <path d="M-25,-80l-2.5,6h5z" class="ink" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <b>Northeastern</b>
+            </button>
+            <button type="button" class="prop" data-key="cvr" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <rect x="-38" y="-15" width="76" height="15" rx="2.5" />
+                  <path d="M-29,-11.5v8M-24,-11.5v8" class="no" />
+                  <rect x="-20" y="-29" width="42" height="14" rx="2.5" class="ink" />
+                  <path d="M-11,-25.5v7M-6,-25.5v7" class="no" stroke="var(--paper)" />
+                  <g data-part="cap" style="transform-origin: 0px -41px">
+                    <path d="M-15,-39V-32Q0,-25 15,-32V-39" class="ink" />
+                    <path d="M-31,-42L0,-52L31,-42L0,-33Z" class="ink" />
+                    <g data-part="tassel" style="transform-origin: -25px -42px">
+                      <path d="M-25,-42V-26" class="no" />
+                      <path d="M-25,-26l-2.5,6h5z" class="ink" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <b>CVR College of Engineering</b>
+            </button>
+          </div>
+
+          <div class="scene" data-scene="off">
+            <button type="button" class="prop" data-key="music" style="--i: 0" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <path d="M-43,-34V-52A43,43 0 0 1 43,-52V-34H36V-52A36,36 0 0 0 -36,-52V-34Z" />
+                  <g data-part="cup" style="transform-origin: -40px -20px">
+                    <rect x="-52" y="-40" width="17" height="39" rx="7" />
+                    <rect x="-35" y="-36" width="6" height="31" rx="3" class="ink" />
+                  </g>
+                  <g data-part="cup" style="transform-origin: 40px -20px">
+                    <rect x="35" y="-40" width="17" height="39" rx="7" />
+                    <rect x="29" y="-36" width="6" height="31" rx="3" class="ink" />
+                  </g>
+                  <g data-part="note" opacity="0">
+                    <ellipse cx="-60" cy="-46" rx="4" ry="3" class="ink" transform="rotate(-20 -60 -46)" />
+                    <path d="M-56.4,-47V-62q7,2 7,9" class="no" />
+                  </g>
+                  <g data-part="note" opacity="0">
+                    <ellipse cx="56" cy="-50" rx="4" ry="3" class="ink" transform="rotate(-20 56 -50)" />
+                    <path d="M59.6,-51V-66q7,2 7,9" class="no" />
+                  </g>
+                  <g data-part="note" opacity="0">
+                    <ellipse cx="-54" cy="-60" rx="4" ry="3" class="ink" transform="rotate(-20 -54 -60)" />
+                    <path d="M-50.4,-61V-76q7,2 7,9" class="no" />
+                  </g>
+                </g>
+              </svg>
+              <b>Music</b>
+            </button>
+            <button type="button" class="prop" data-key="games" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <g data-part="b1">
+                    <path d="M-46,-24v-4a4,4 0 0 1 4,-4h16a4,4 0 0 1 4,4v4z" class="ink" />
+                  </g>
+                  <g data-part="b2">
+                    <path d="M-13,-24v-4a4,4 0 0 1 4,-4h16a4,4 0 0 1 4,4v4z" class="ink" />
+                  </g>
+                  <g data-part="stick" style="transform-origin: 38px -22px">
+                    <path d="M38,-24V-52" class="no" stroke-width="4" />
+                    <circle cx="38" cy="-60" r="9" />
+                  </g>
+                  <path d="M-56,-24H56a5,5 0 0 1 5,5L64,-1H-64L-61,-19a5,5 0 0 1 5,-5z" />
+                  <path d="M26,-24a12,4 0 0 1 24,0" class="ink" />
+                  <path d="M-48,-12h26" class="no" />
+                </g>
+              </svg>
+              <b>Games</b>
+            </button>
+            <button type="button" class="prop" data-key="films" style="--i: 2" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <rect x="-44" y="-54" width="88" height="53" rx="3" />
+                  <path d="M-44,-36H44M-14,-36V-1M16,-36V-1" class="no" />
+                  <path d="M-36,-26h12M-6,-26h12M24,-26h12" class="no" />
+                  <rect x="-44" y="-65" width="88" height="11" rx="2" />
+                  <path d="M-39,-54L-32,-65H-23.6L-30.6,-54Z" class="ink" stroke="none" />
+                  <path d="M-21.4,-54L-14.4,-65H-6L-13,-54Z" class="ink" stroke="none" />
+                  <path d="M-3.8,-54L3.2,-65H11.6L4.6,-54Z" class="ink" stroke="none" />
+                  <path d="M13.8,-54L20.8,-65H29.2L22.2,-54Z" class="ink" stroke="none" />
+                  <path d="M31.4,-54L38.4,-65H46.8L39.8,-54Z" class="ink" stroke="none" />
+                  <g data-part="clap" style="transform-origin: -42px -66px; transform: rotate(-20deg)">
+                    <rect x="-44" y="-77" width="88" height="11" rx="2" />
+                    <path d="M-39,-66L-32,-77H-23.6L-30.6,-66Z" class="ink" stroke="none" />
+                    <path d="M-21.4,-66L-14.4,-77H-6L-13,-66Z" class="ink" stroke="none" />
+                    <path d="M-3.8,-66L3.2,-77H11.6L4.6,-66Z" class="ink" stroke="none" />
+                    <path d="M13.8,-66L20.8,-77H29.2L22.2,-66Z" class="ink" stroke="none" />
+                    <path d="M31.4,-66L38.4,-77H46.8L39.8,-66Z" class="ink" stroke="none" />
+                  </g>
+                </g>
+              </svg>
+              <b>Films and shows</b>
+            </button>
+          </div>
+
+          <div class="scene two" data-scene="hi">
+            <button type="button" class="prop" data-key="flag" style="--i: 0" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <path d="M-9,1V-6a9,5 0 0 1 18,0V1" class="ink" />
+                  <path d="M0,-6V-112" class="no" stroke-width="3" />
+                  <circle cx="0" cy="-115" r="3.2" class="ink" />
+                  <g data-part="cloth">
+                    <path d="M2,-108C16,-114 26,-102 40,-107S58,-108 62,-107V-73C52,-75 46,-70 34,-73S14,-79 2,-74Z" />
+                    <text x="32" y="-85.5" text-anchor="middle" class="word">2027</text>
+                  </g>
+                </g>
+              </svg>
+              <b>Ready in 2027</b>
+            </button>
+            <button type="button" class="prop" data-key="mail" style="--i: 1" aria-pressed="false">
+              <svg viewBox="-70 -112 140 112" aria-hidden="true">
+                <g>
+                  <path d="M-6,-46V1M6,-46V1" class="no" />
+                  <path d="M-36,-46V-66a17,17 0 0 1 17,-17H20a17,17 0 0 1 17,17V-46Z" />
+                  <path d="M-19,-83a17,17 0 0 1 17,17V-46" class="no" />
+                  <path d="M-28,-64h12" class="no" stroke-width="3.5" />
+                  <g data-part="up" style="transform-origin: 20px -58px">
+                    <path d="M20,-58V-84h13v10H20" class="ink" />
+                  </g>
+                  <circle cx="20" cy="-58" r="2.5" class="ink" />
+                  <g data-part="letter" opacity="0">
+                    <rect x="-11" y="-7.5" width="22" height="15" rx="1.5" />
+                    <path d="M-10,-6L0,1.5L10,-6" class="no" />
+                  </g>
+                </g>
+              </svg>
+              <b data-copied="Copied!">Email me</b>
+            </button>
+          </div>
+
+          <!-- The tiny me. js/tiny.js works out where its arms and legs go. -->
+          <svg class="me" aria-hidden="true">
+            <g class="bug" opacity="0">
+              <path d="M-10,-9l-3,-4M-8,-10l-1,-5" />
+              <circle cx="-9" cy="-6.5" r="3.2" class="ink" stroke="none" />
+              <path d="M-8,-3a8.5,8 0 0 1 17,0z" class="ink" />
+              <path d="M1,-10v6" class="gap" />
+              <path class="legs" />
+            </g>
+            <g class="figure">
+              <path data-body="backArm" class="arm" />
+              <path data-body="backLeg" class="leg" />
+              <path data-body="frontLegGap" class="leg gap" />
+              <path data-body="frontLeg" class="leg" />
+              <path data-body="torso" class="torso" />
+              <g data-body="head">
+                <circle r="7.4" class="ink" stroke="none" />
+                <path d="M-9.2,0A9.2,9.2 0 0 1 9.2,0" class="band" />
+                <circle cx="-8.2" cy="1.5" r="3.4" class="cup" />
+                <circle cx="8.2" cy="1.5" r="3.4" class="cup" />
+              </g>
+              <rect data-body="pad" class="pad" x="-6" y="-4" width="12" height="8" rx="2" opacity="0" />
+              <path data-body="frontArmGap" class="arm gap" />
+              <path data-body="frontArm" class="arm" />
+              <rect class="hit" x="-16" y="-62" width="32" height="62" />
+            </g>
+            <text class="say"></text>
+          </svg>
+          <div class="ground"></div>
+        </div>
+
+        <!-- One line of text for each drawing. Only one shows at a time. -->
+        <div class="log" aria-live="off">
+          <p data-line="exchange">
+            <span class="name">Stock exchange:</span>
+            I crashed it 100 times. It always came back.
+            <a href="https://github.com/devt-code/LowLatencyStockExchange" target="_blank">See the code</a>
+          </p>
+          <p data-line="guard" hidden>
+            <span class="name">AI security tool:</span>
+            It catches my 33 test attacks. So I wrote 20 nastier ones, and they all got in. Ten are fixed so far.
+            <a href="https://devt-code.github.io/TrustLayer/replay/#/lab" target="_blank">Try your own</a>, or
+            <a href="https://pypi.org/project/mcp-trustlayer/" target="_blank">install it</a>
+          </p>
+          <p data-line="server" hidden>
+            <span class="name">LLM server:</span>
+            Written from scratch. On an NVIDIA GPU it’s 5.4 times as fast as Hugging Face’s, and vLLM still beats me.
+            <a href="https://devt-code.github.io/llm-serving-engine/" target="_blank">Watch it run</a>, or
+            <a href="https://devt-code--llm-serving-engine.us-east.modal.run" target="_blank">try it live</a>
+          </p>
+
+          <p data-line="files" hidden>
+            <span class="name">Document Q&amp;A:</span>
+            It answers questions about your own files, and shows you where it found each answer.
+            <a href="https://github.com/devt-code/Agentic-RAG-Platform-with-Multi-Step-Reasoning" target="_blank">See the code</a>
+          </p>
+          <p data-line="notes" hidden>
+            <span class="name">Hospital notes:</span>
+            A classmate and I turned hospital notes into billing codes. My model beat one almost ten times its size.
+            <a href="https://github.com/devt-code/ICD-CPT-Code-Prediction" target="_blank">See the code</a>
+          </p>
+          <p data-line="fix" hidden>
+            <span class="name">Hugging Face fix:</span>
+            One broken audio library could stop every model from loading. I fixed that, and Hugging Face merged it.
+            <a href="https://github.com/huggingface/transformers/pull/51099" target="_blank">See the fix</a>
+          </p>
+          <p data-line="lyrics" hidden>
+            <span class="name">Lyrics writer:</span>
+            It learned from 5,900 songs, and writes in any rhyme scheme you pick.
+            <a href="https://github.com/devt-code/LyricsGenerator-Mistral-7B-Fine-Tuned-with-Rhyme-Control" target="_blank">See the code</a>
+          </p>
+          <p data-line="vaccine" hidden>
+            <span class="name">Vaccine alert:</span>
+            In June 2021 it checked for vaccine slots near me every 30 seconds, and rang when one opened.
+          </p>
+          <p data-line="diary" hidden>
+            <span class="name">Calendar app:</span>
+            It handles repeating events, and fixes the time when you copy one to another time zone.
+            <a href="https://github.com/devt-code/SmartCal-Multi-Calendar-Scheduling-System" target="_blank">See the code</a>
+          </p>
+
+          <p data-line="oracle" hidden>
+            <span class="name">Oracle:</span>
+            Two years, two awards. I helped move production networking to IPv6, and customers never noticed.
+          </p>
+          <p data-line="bank" hidden>
+            <span class="name">Citizens Bank:</span>
+            A six-month co-op. My bots run four core banking processes, and stop everything over one missing cent.
+          </p>
+
+          <p data-line="neu" hidden>
+            <span class="name">Northeastern:</span>
+            Master’s in computer science, a 4.0 so far. The cap is mine in 2027.
+          </p>
+          <p data-line="cvr" hidden>
+            <span class="name">CVR College of Engineering:</span>
+            Bachelor’s in computer science, 2023. This cap I’ve earned.
+          </p>
+
+          <p data-line="music" hidden>
+            <span class="name">Music:</span>
+            I even trained a model to write lyrics that rhyme.
+          </p>
+          <p data-line="games" hidden>
+            <span class="name">Games:</span>
+            This page was my excuse to make one.
+            <button type="button" class="play">Play it</button>
+          </p>
+          <p data-line="playing" hidden>
+            Tap anywhere to jump. Land on a bug to fix it.<br />
+            Fixed: <span class="score">0</span>
+          </p>
+          <p data-line="over" hidden>
+            Bugs fixed: <span class="score">0</span>. One always gets through.
+            <button type="button" class="play">Play again</button>
+          </p>
+          <p data-line="films" hidden>
+            <span class="name">Films and shows:</span>
+            Tell me what to watch next.
+          </p>
+
+          <p data-line="flag" hidden>
+            <span class="name">Ready in 2027:</span>
+            I finish my master’s in 2027, and I’m looking for my next team.
+            <a href="Deva_Sai_Sunder_Resume.pdf" download>Get my résumé</a>
+          </p>
+          <p data-line="mail" hidden>
+            <span class="name">Email me:</span>
+            <span data-copied="Copied:">Write to</span>
+            <a href="mailto:tangella.d@northeastern.edu">tangella.d@northeastern.edu</a>, or find me on
+            <a href="https://www.linkedin.com/in/devasaisunder" target="_blank">LinkedIn</a> and
+            <a href="https://github.com/devt-code" target="_blank">GitHub</a>.
+          </p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

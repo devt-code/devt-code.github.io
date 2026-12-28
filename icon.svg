@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12.5 -13.5 25 25">
+  <style>
+    .head { fill: #1e262c }
+    .band { fill: none; stroke: #4a7ba1; stroke-width: 2.4; stroke-linecap: round }
+    .cup { fill: #4a7ba1 }
+
+    @media (prefers-color-scheme: dark) {
+      .head { fill: #ecede8 }
+      .band { stroke: #8bb6d6 }
+      .cup { fill: #8bb6d6 }
+    }
+  </style>
+  <circle r="7.2" class="head" />
+  <path d="M-9.6,0A9.6,9.6 0 0 1 9.6,0" class="band" />
+  <circle cx="-8.6" cy="1.5" r="3.6" class="cup" />
+  <circle cx="8.6" cy="1.5" r="3.6" class="cup" />
+</svg>

@@ -1,0 +1,664 @@
+/* Colors and sizes. Everything on the stage grows with --w, the width of one drawing. */
+
+:root {
+  --paper: #f6f8f9;
+  --ink: #1e262c;
+  --soft: #5a666d;
+  --hue: #4a7ba1;
+
+  --vh: 1vh;
+  --w: clamp(96px, min(13.6vw, 26 * var(--vh)), 212px);
+  --row: clamp(30px, 4.5 * var(--vh), 38px);
+
+  color-scheme: light;
+  background: var(--paper);
+  transition: background-color 0.5s;
+}
+
+:root.night {
+  --paper: #15181c;
+  --ink: #ecede8;
+  --soft: #a0a7ad;
+  --hue: #8bb6d6;
+
+  color-scheme: dark;
+}
+
+/* On phones, leave out the browser's own bars. */
+@supports (height: 1svh) {
+  :root {
+    --vh: 1svh;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --w: clamp(88px, 26.5vw, 124px);
+    --row: clamp(32px, 4.9 * var(--vh), 44px);
+  }
+}
+
+/* The basics. */
+
+body,
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variation-settings: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100 * var(--vh));
+  overflow: hidden;
+  color: var(--ink);
+  font-family: Sono, 'Trebuchet MS', sans-serif;
+  font-size: 17px;
+  font-variation-settings: 'MONO' 0;
+  line-height: 1.5;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.5s;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(62 * var(--vh));
+  stroke: var(--ink);
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+
+.night .stars {
+  opacity: 0.55;
+}
+
+/* The top bar. */
+
+.bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 32px 0;
+  font-size: 15px;
+  line-height: 44px;
+}
+
+.bar nav,
+.switches {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.switch {
+  width: 44px;
+  height: 44px;
+  margin: 0 -8px 0 -10px;
+}
+
+.switch svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.moon,
+.night .sun,
+.waves,
+.loud .cross {
+  display: none;
+}
+
+.night .moon,
+.loud .waves {
+  display: inline;
+}
+
+/* The name and the menu. */
+
+hgroup {
+  position: relative;
+  margin-top: clamp(2px, 4.4 * var(--vh), 54px);
+  padding: 0 24px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(21px, 1.7vw, 27px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+hgroup p {
+  color: var(--soft);
+}
+
+.menu {
+  position: relative;
+  margin-top: clamp(12px, 3.6 * var(--vh), 38px);
+  padding-left: 26px;
+  list-style: none;
+}
+
+.menu button {
+  display: flex;
+  width: 100%;
+  line-height: var(--row);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu b {
+  flex: none;
+  width: 8.9em;
+  font-weight: 400;
+}
+
+.menu [aria-pressed='true'] b {
+  font-weight: 550;
+}
+
+.menu span {
+  color: var(--soft);
+}
+
+/* The arrow. js/page.js sets --arrow to the row it points at. */
+.menu::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--row) / 2 - 6.5px);
+  left: 2px;
+  border: 6.5px solid transparent;
+  border-right: 0;
+  border-left: 10px solid var(--hue);
+  transform: translateY(calc(var(--row) * var(--arrow, 0)));
+  transition: transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* Only with a mouse. Phones would keep it going after a tap. */
+@media (hover: hover) {
+  .menu:hover::before {
+    animation: nudge 0.5s steps(2) infinite;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    translate: -3px;
+  }
+}
+
+/* The stage. */
+
+.stage {
+  position: relative;
+  align-self: stretch;
+  height: clamp(0.95 * var(--w), 24 * var(--vh), 290px);
+  margin-top: auto;
+}
+
+/* Quick taps in the game shouldn't select text. */
+.playing,
+.stage {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stage:focus {
+  outline: none;
+}
+
+.ground {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 4;
+  height: 2px;
+  background: var(--ink);
+  transition: background-color 0.5s;
+}
+
+/* A drawing and its label. --i is its place in the row. */
+.prop {
+  position: absolute;
+  bottom: 0;
+  left: calc(24% + 26% * var(--i));
+  z-index: 1;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.two .prop {
+  left: calc(34% + 32% * var(--i));
+}
+
+.road .prop {
+  left: calc(9.5% + 16.2% * var(--i));
+  width: calc(var(--w) / 1.4);
+  margin-left: calc(var(--w) / -2.8);
+}
+
+.on .prop {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* The tiny me is at 2, so this puts a drawing in front of it. */
+.prop.front {
+  z-index: 3;
+}
+
+/* Drawings wait under the ground, and pop up one by one when it's their turn. */
+.prop svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  clip-path: inset(-60% -160% 0 -160%);
+}
+
+.prop svg > g {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(124px);
+  transition:
+    transform 0.26s cubic-bezier(0.6, 0, 0.9, 0.5),
+    fill 0.5s,
+    stroke 0.5s;
+}
+
+.on .prop svg > g {
+  transform: none;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 70ms + 0.26s),
+    fill 0.5s,
+    stroke 0.5s;
+}
+
+.prop svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.prop:hover svg > g {
+  stroke-width: 2.7;
+}
+
+.prop > b {
+  position: absolute;
+  top: calc(100% + 13px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(var(--w) * 1.7);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+
+.road .prop > b {
+  max-width: calc(var(--w) * 1.1);
+}
+
+.on .prop > b {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.prop:hover > b,
+.prop[aria-pressed='true'] > b {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.26em;
+}
+
+/* Used inside the drawings. */
+
+.ink {
+  fill: var(--ink);
+}
+
+.no {
+  fill: none;
+}
+
+.word {
+  fill: var(--ink);
+  stroke: none;
+  font:
+    500 15px Sono,
+    sans-serif;
+  font-variation-settings: 'MONO' 0;
+}
+
+.mark {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 4;
+}
+
+/* The tiny me. A gap is a paper-colored edge that keeps the front arm and leg apart from the rest. */
+
+.me {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke 0.5s;
+}
+
+.leg {
+  stroke-width: 4.4;
+}
+
+.arm {
+  stroke-width: 3.8;
+}
+
+.gap {
+  stroke: var(--paper);
+}
+
+.leg.gap {
+  stroke-width: 7.4;
+}
+
+.arm.gap {
+  stroke-width: 6.8;
+}
+
+.torso {
+  stroke-width: 8.6;
+}
+
+.band {
+  stroke: var(--hue);
+  stroke-width: 2.2;
+}
+
+.cup {
+  fill: var(--hue);
+  stroke: none;
+}
+
+.pad {
+  fill: var(--paper);
+  stroke-width: 1.6;
+}
+
+.hit {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.puff {
+  fill: var(--paper);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.say {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 6px;
+  paint-order: stroke;
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.bug {
+  stroke-width: 1.9;
+}
+
+.bug .gap {
+  stroke-width: 1.6;
+}
+
+/* The text under the drawings. */
+
+.log {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44em;
+  min-height: clamp(4em, 9.6 * var(--vh), 4.8em);
+  margin-top: clamp(58px, 8.8 * var(--vh), 80px);
+  padding: 0 24px clamp(10px, 2.6 * var(--vh), 28px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* All the lines share one spot, hidden ones too. So the longest one sets the height, and the ground never moves. */
+.log {
+  display: grid;
+}
+
+.log p {
+  grid-area: 1 / 1;
+}
+
+.log p[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.log.fresh p:not([hidden]) {
+  animation: arrive 0.35s ease;
+}
+
+.log a {
+  white-space: nowrap;
+}
+
+@keyframes arrive {
+  0% {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+}
+
+/* Screen readers say which drawing a line is about. */
+.name {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.play {
+  text-decoration: underline 1px var(--soft);
+  text-underline-offset: 0.24em;
+}
+
+.play:hover {
+  text-decoration: underline 2px var(--ink);
+}
+
+/* Phones. */
+
+@media (max-width: 700px) {
+  .page {
+    font-size: 16px;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .bar {
+    padding: 4px 18px 0;
+  }
+
+  hgroup {
+    margin-top: clamp(2px, 3.4 * var(--vh), 54px);
+  }
+
+  .menu {
+    margin-top: clamp(12px, 3 * var(--vh), 38px);
+    font-size: clamp(13px, 4.1vw, 16px);
+  }
+
+  .menu b {
+    width: 8.2em;
+  }
+
+  .menu button > span {
+    font-size: 0.94em;
+  }
+
+  .stage {
+    height: clamp(1.05 * var(--w), 22 * var(--vh), 290px);
+  }
+
+  .prop > b {
+    max-width: calc(var(--w) * 0.9);
+    font-size: 14px;
+  }
+
+  .two .prop {
+    left: calc(29% + 46% * var(--i));
+  }
+
+  .two .prop > b {
+    max-width: calc(var(--w) * 1.5);
+  }
+
+  /* Six side quests don't fit, so their part of the stage scrolls sideways. */
+  .road {
+    --slot: 26.5vw;
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: -56px;
+    left: 0;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    pointer-events: none;
+  }
+
+  .road.on {
+    pointer-events: auto;
+  }
+
+  .road::-webkit-scrollbar {
+    display: none;
+  }
+
+  .road::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--slot) * 6 + 24px);
+    height: 1px;
+  }
+
+  .road .prop {
+    bottom: 56px;
+    left: calc(var(--slot) * (var(--i) + 0.5) + 14px);
+  }
+
+  .road .prop > b {
+    max-width: calc(var(--slot) - 6px);
+  }
+
+  .log {
+    min-height: clamp(4.5em, 26 * var(--vh) - 100px, 5.9em);
+    margin-top: 58px;
+    padding-bottom: clamp(8px, 2 * var(--vh), 28px);
+    font-size: 15px;
+  }
+}
+
+/* Phones on their side. */
+
+@media (max-height: 500px) {
+  .log {
+    margin-top: 72px;
+  }
+}
+
+/* For anyone who asked for less motion: everything stays put, and there's no game. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .page,
+  .page *,
+  .page *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .play {
+    display: none;
+  }
+}
